@@ -1,0 +1,81 @@
+<!--Thomas Stewart 9/27/2025-->
+
+<!DOCTYPE html> <!--Declares this document as HTML-->
+<html lang="en"> <!--sets the language to English-->
+    <head>
+        <meta charset="UTF-8"> <!--Ensures the proper text in coding that supports most characters-->
+        <title> Secure Access Form </title> <!--Browser tab title-->
+
+        <!--link to external JavaScript file for validation logic-->
+        <script src="validate.js" defer></script>
+        <!--defer makes sure that the script run only after the HTML is fully parsed-->
+
+        <style>
+            body {
+                background-color: orange;
+                font-family: 'Time New Roman'; /*font stick */
+                padding: 40px; /* Space around the body content */
+
+            }
+            form{
+                background-color: #ffffff; /*White form*/
+                padding: 20px;
+                border-radius: 12px; /*rounded corners*/
+                max-width: 450px; /*resrict width*/
+                margin: auto; /*center form horizontally*/
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.15); /*drop shadow for depth*/
+            }
+            input button {
+                margin: 10px 0; /*vertical spacing between inputs / buttons*/
+                padding: 10px ; /*space inside inputs*/
+                width: 100%; /*stretch inputs to fill form width*/
+                font-size: 16px; /*increase the font size*/
+                border-radius: 6px; /*rounded corners*/
+                border: 1p solid #ccc; /*light gray border*/
+            }
+            button{
+                background-color: #0078d4; /*slightly brighter blue*/
+                color: white; /*white text*/
+                border: none; /*removes the default border*/
+            }
+            message{
+                margin-top: 20px; /*space above the message area*/
+                font-weight: bold; /*makes the message text bold*/
+                color: darkred; /*error / result message red*/
+            }
+            img{
+                max-width: 100%; /*image resized to fit container*/
+                margin-top: 20px; /*space above the image*/
+                border-radius: 10px; /*rounded image corners*/
+            }
+        </style>
+
+    </head>
+    <body>
+        <!--Main page heading-->
+        <h1> Welcome to the Secure Vault</h1>
+
+        <!--form for users input-->
+        <form id="userForm" onsubmit="return validateForm();">
+            <!--input for first name (required)-->
+            <label for="firstname"> First Name: </label>
+            <input type="text" id="firstname" name="firstName" required>
+        <!--Form for the last name (required field)-->
+        <label for="lastname"> Last Name:</label>
+        <input type="text" id="lastName" name="lastName" required>
+        <!--input for zipcode (required field)-->
+        <label for="zipcode"> Zip Code:</label>
+        <input type="text" id="zipCode" name="zipCode" required>
+        <!--submit button that triggers validation-->
+        <button type="submit"> Unlock Message </button>
+    </form>
+
+    <!--section where success / error messages will appear-->
+    <div id="message"></div>
+
+    <!--Decorate image-->
+    <img src="https://img.freepik.com/free-vector/stylish-welcome-lettering-banner-join-with-joy-happiness_1017-57675.jpg?semt=ais_hybrid&w=740&q=80" alt="Security image banner">
+    
+    </body>
+
+</html>
